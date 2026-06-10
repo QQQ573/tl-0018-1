@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>玫瑰礼盒 · 360° 全景查看</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1 class="product-title">永生玫瑰礼盒</h1>
+      <p class="product-subtitle">360° 全景展示 · 拖拽旋转 · 双击复位</p>
+    </header>
+
+    <main class="product-detail">
+      <div id="viewer-container" class="viewer-container">
+        <canvas id="three-canvas"></canvas>
+
+        <div id="loading" class="loading-overlay">
+          <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="progress-wrap">
+              <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+              </div>
+              <div id="progress-text" class="progress-text">加载中... 0%</div>
+              <div id="retry-text" class="retry-text"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="error" class="error-overlay" style="display:none;">
+          <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <div class="error-title">加载失败</div>
+            <div class="error-message"></div>
+            <button class="retry-btn" onclick="location.reload()">重新加载</button>
+          </div>
+        </div>
+
+        <div class="viewer-hint">
+          <span>拖拽旋转</span>
+          <span>滚轮缩放</span>
+          <span>双击复位</span>
+        </div>
+      </div>
+
+      <aside class="product-panel">
+        <div class="theme-section">
+          <h3>选择主题</h3>
+          <div id="theme-selector" class="theme-selector"></div>
+        </div>
+
+        <div class="info-section">
+          <h3>产品参数</h3>
+          <ul class="info-list">
+            <li><span>礼盒尺寸</span><span>28 × 28 × 18 cm</span></li>
+            <li><span>花材数量</span><span>19 朵永生玫瑰</span></li>
+            <li><span>保存期限</span><span>3 年以上</span></li>
+            <li><span>附赠贺卡</span><span>支持定制文字</span></li>
+          </ul>
+        </div>
+
+        <button class="buy-btn">立即购买 ¥ 999</button>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
